@@ -1,0 +1,229 @@
+{% load static %}
+<header class="bg-white shadow-md sticky top-0 z-50 h-16">
+  <div class="max-w-7xl mx-auto px-6 h-full flex justify-between items-center">
+    
+    <!-- Logo -->
+    <a href="{% url 'home' %}" class="flex items-center h-full">
+      <img src="{% static 'images/soulAI.png' %}" 
+           alt="SOUL AI Logo" 
+           class="max-h-14 w-auto object-contain">
+    </a>
+
+    <!-- Hamburger for mobile/tablets -->
+    <button id="menu-toggle" class="lg:hidden text-2xl text-gray-700 focus:outline-none">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Desktop Menu Links -->
+    <nav id="nav-links" class="hidden lg:flex space-x-6 font-medium">
+      <a href="{% url 'support' %}" 
+         class="px-3 py-1 rounded-full transition 
+         {% if request.resolver_match.url_name == 'support' %}
+           bg-blue-600 text-white font-semibold
+         {% else %}
+           text-gray-700 hover:bg-blue-100 hover:text-blue-600
+         {% endif %}">
+        Mental Health Support
+      </a>
+
+      <a href="{% url 'smartphone_test' %}" 
+         class="px-3 py-1 rounded-full transition 
+         {% if request.resolver_match.url_name == 'smartphone_test' %}
+           bg-blue-600 text-white font-semibold
+         {% else %}
+           text-gray-700 hover:bg-blue-100 hover:text-blue-600
+         {% endif %}">
+        Smartphone Addiction Test
+      </a>
+
+      <a href="{% url 'about' %}" 
+         class="px-3 py-1 rounded-full transition 
+         {% if request.resolver_match.url_name == 'about' %}
+           bg-blue-600 text-white font-semibold
+         {% else %}
+           text-gray-700 hover:bg-blue-100 hover:text-blue-600
+         {% endif %}">
+        About Us
+      </a>
+
+      <a href="{% url 'home' %}#features" id="features-link"
+         class="px-3 py-1 rounded-full transition text-gray-700 hover:bg-blue-100 hover:text-blue-600">
+        Features
+      </a>
+
+      <a href="{% url 'emergency' %}" 
+         class="px-3 py-1 rounded-full transition 
+         {% if request.resolver_match.url_name == 'emergency' %}
+           bg-blue-600 text-white font-semibold
+         {% else %}
+           text-gray-700 hover:bg-blue-100 hover:text-blue-600
+         {% endif %}">
+        Help & Emergency
+      </a>
+    </nav>
+
+    <!-- Right Section -->
+    <div class="ml-6 flex items-center">
+      {% if user.is_authenticated %}
+        <!-- Profile Dropdown -->
+        <div class="relative">
+          <button id="profile-btn" class="flex items-center space-x-2 focus:outline-none">
+            <i class="fa-solid fa-user-circle text-4xl text-blue-600"></i>
+          </button>
+          <div id="profile-dropdown" 
+               class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border hidden">
+            <button id="open-profile" class="w-full text-left block px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-user"></i> Profile</button>
+            <button id="open-settings" class="w-full text-left block px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-gear"></i> Settings</button>
+            <form method="POST" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <!-- Show Login/Register -->
+        <a href="{% url 'login' %}" 
+           class="bg-gradient-to-r from-blue-900 to-blue-400 hover:from-blue-500 hover:to-blue-500 text-white px-4 py-2 rounded-md shadow">
+          Login / Register
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Mobile/Tablet Nav (hidden by default) -->
+  <div id="mobile-nav" class="lg:hidden hidden flex-col px-6 pb-4 space-y-2 bg-white shadow">
+    <a href="{% url 'support' %}" class="block py-2 text-gray-700 hover:text-blue-600">Mental Health Support</a>
+    <a href="{% url 'smartphone_test' %}" class="block py-2 text-gray-700 hover:text-blue-600">Smartphone Addiction Test</a>
+    <a href="{% url 'about' %}" class="block py-2 text-gray-700 hover:text-blue-600">About Us</a>
+    <a href="{% url 'home' %}#features" class="block py-2 text-gray-700 hover:text-blue-600">Features</a>
+    <a href="{% url 'emergency' %}" class="block py-2 text-gray-700 hover:text-blue-600">Help & Emergency</a>
+  </div>
+</header>
+
+<!-- Profile Modal -->
+<div id="profile-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md mx-4">
+    <div class="flex items-center justify-between">
+      <i class="fas fa-user-circle text-2xl text-gray-700"></i>
+      <button id="close-profile" class="text-gray-500 hover:text-red-600">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="mt-4">
+      <p><strong>Username:</strong> {{ user.username }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settings-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md mx-4">
+    <div class="flex justify-between items-center">
+      <i class="fas fa-gear text-2xl text-gray-700"></i>
+      <button id="close-settings" class="text-gray-500 hover:text-red-600">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="mt-6 space-y-4">
+      <a href="{% url 'change_password' %}" 
+         class="w-full inline-flex items-center justify-center bg-blue-500 text-white px-4 py-2 rounded-md shadow hover:bg-blue-700 transition">
+        <i class="fas fa-key mr-2"></i> Change Password
+      </a>
+      <button class="w-full bg-red-500 text-white px-4 py-2 rounded-md shadow hover:bg-red-700">
+        <i class="fas fa-trash"></i> Delete Account
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileNav = document.getElementById("mobile-nav");
+
+    // Mobile nav toggle
+    menuToggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      mobileNav.classList.toggle("hidden");
+    });
+
+    // Close mobile nav when clicking a link
+    mobileNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => mobileNav.classList.add("hidden"));
+    });
+
+    const profileBtn = document.getElementById("profile-btn");
+    const dropdown = document.getElementById("profile-dropdown");
+    const profileModal = document.getElementById("profile-modal");
+    const settingsModal = document.getElementById("settings-modal");
+    const openProfile = document.getElementById("open-profile");
+    const openSettings = document.getElementById("open-settings");
+    const closeProfile = document.getElementById("close-profile");
+    const closeSettings = document.getElementById("close-settings");
+
+    // Dropdown toggle
+    profileBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropdown.classList.toggle("hidden");
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!profileBtn?.contains(e.target) && !dropdown?.contains(e.target)) {
+        dropdown?.classList.add("hidden");
+      }
+    });
+
+    // ----- MODALS -----
+    function openModal(modal) {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal(modal) {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    openProfile?.addEventListener("click", () => {
+      openModal(profileModal);
+      dropdown.classList.add("hidden");
+    });
+
+    openSettings?.addEventListener("click", () => {
+      openModal(settingsModal);
+      dropdown.classList.add("hidden");
+    });
+
+    closeProfile?.addEventListener("click", () => closeModal(profileModal));
+    closeSettings?.addEventListener("click", () => closeModal(settingsModal));
+
+    // Close modal when clicking outside its content
+    [profileModal, settingsModal].forEach(modal => {
+      modal?.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          closeModal(modal);
+        }
+      });
+    });
+
+    // Active link effect for Features
+    const featuresLink = document.getElementById("features-link");
+    const featuresSection = document.getElementById("features");
+    if (featuresLink && featuresSection) {
+      window.addEventListener("scroll", () => {
+        const rect = featuresSection.getBoundingClientRect();
+        const inView = rect.top <= 100 && rect.bottom >= 100;
+        if (inView) {
+          featuresLink.classList.add("bg-blue-600", "text-white");
+          featuresLink.classList.remove("text-gray-700");
+        } else {
+          featuresLink.classList.remove("bg-blue-600", "text-white");
+          featuresLink.classList.add("text-gray-700");
+        }
+      });
+    }
+  });
+</script>

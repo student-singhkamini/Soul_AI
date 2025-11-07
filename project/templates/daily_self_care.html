@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Daily Self-Care | SOUL AI{% endblock %}
+
+{% block content %}
+
+<!-- 🌿 Single Unified Section -->
+<section class="min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-br from-green-200 via-blue-900 to-green-200 py-20 px-6">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+
+    <!-- Header -->
+    <h1 class="text-4xl md:text-5xl text-white font-bold mb-4">Daily Self-Care</h1>
+    <p class="text-lg text-white md:text-xl mb-12 max-w-2xl mx-auto">
+      Build healthy routines and take care of your mind, body, and soul every day.
+    </p>
+
+    <!-- Self-Care Tips -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-16">
+      
+      <!-- Tip 1 -->
+      <div class="bg-white/90 text-gray-800 rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-2 transition-transform duration-300">
+        <img src="{% static 'images/meditation.jpg' %}" alt="Meditation" class="w-20 mx-auto mb-4">
+        <h3 class="text-xl font-semibold text-indigo-700 mb-2 text-center">Morning Meditation</h3>
+        <p class="text-gray-700 text-center">
+          Start your day with 10 minutes of mindfulness to reduce stress and increase focus.
+        </p>
+      </div>
+
+      <!-- Tip 2 -->
+      <div class="bg-white/90 text-gray-800 rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-2 transition-transform duration-300">
+        <img src="{% static 'images/journaling.jpg' %}" alt="Journaling" class="w-20 mx-auto mb-4">
+        <h3 class="text-xl font-semibold text-indigo-700 mb-2 text-center">Daily Journaling</h3>
+        <p class="text-gray-700 text-center">
+          Write your thoughts and gratitude list to keep your mind positive and balanced.
+        </p>
+      </div>
+
+      <!-- Tip 3 -->
+      <div class="bg-white/90 text-gray-800 rounded-2xl shadow-lg p-6 hover:shadow-2xl hover:-translate-y-2 transition-transform duration-300">
+        <img src="{% static 'images/exercise.jpg' %}" alt="Exercise" class="w-20 mx-auto mb-4">
+        <h3 class="text-xl font-semibold text-indigo-700 mb-2 text-center">Stay Active</h3>
+        <p class="text-gray-700 text-center">
+          Engage in light exercises or yoga to keep your body healthy and energetic.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Quote -->
+    <blockquote class="text-2xl italic text-white/90 max-w-3xl mx-auto">
+      “Self-care is not a luxury — it’s a necessity for a balanced life.”
+    </blockquote>
+
+  </div>
+</section>
+
+{% endblock %}

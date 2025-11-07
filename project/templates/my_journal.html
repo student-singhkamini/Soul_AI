@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-3xl mx-auto mt-10">
+  <h2 class="text-3xl font-bold text-indigo-600 mb-6 text-center">📖 My Journal Entries</h2>
+
+  {% if entries %}
+    <div class="space-y-6">
+      {% for entry in entries %}
+      <div class="bg-white p-5 rounded-2xl shadow-md hover:shadow-lg transition">
+        <p class="text-gray-700 leading-relaxed whitespace-pre-line">{{ entry.content }}</p>
+        <p class="text-sm text-gray-400 mt-3 text-right">
+          🕓 {{ entry.created_at|date:"F j, Y, g:i a" }}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-500 text-center">No journal entries yet. Start writing your first one!</p>
+  {% endif %}
+</div>
+{% endblock %}

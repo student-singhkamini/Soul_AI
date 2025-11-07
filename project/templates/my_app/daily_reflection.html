@@ -1,0 +1,110 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Daily Reflection</title>
+    <style>
+        /* Basic styles to match the image you provided */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #f0f4ff, #c3daff);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+            width: 500px;
+        }
+
+        .mood-selection {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .mood-selection input[type="radio"] {
+            display: none;
+        }
+
+        .mood-selection label {
+            cursor: pointer;
+            font-size: 2em;
+        }
+
+        .mood-selection input[type="radio"]:checked + label {
+            transform: scale(1.2);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            resize: none;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        button {
+            background-color: #6a1b9a;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Your Daily Reflection</h1>
+    <p>Take a moment to write down your thoughts and feelings. This is a space for you, without judgment.</p>
+
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mood-selection">
+                <input type="radio" id="mood-happy" name="mood" value="happy" checked>
+                <label for="mood-happy">😊</label>
+                <input type="radio" id="mood-calm" name="mood" value="calm">
+                <label for="mood-calm">😌</label>
+                <input type="radio" id="mood-anxious" name="mood" value="anxious">
+                <label for="mood-anxious">😬</label>
+                <input type="radio" id="mood-sad" name="mood" value="sad">
+                <label for="mood-sad">😔</label>
+                <input type="radio" id="mood-angry" name="mood" value="angry">
+                <label for="mood-angry">😡</label>
+            </div>
+
+            <textarea name="entry_text" placeholder="Today I feel... (What's one thing you are grateful for today?)"></textarea>
+
+            <button type="submit">Log Entry</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SOUL AI{% endblock %}</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="{% static 'images/favicon3.png' %}" type="image/x-icon">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  {% include "navbar.html" %}
+
+  <!-- Messages -->
+{% if messages %}
+  <div class="max-w-4xl mx-auto mt-4 px-4">
+    {% for message in messages %}
+      <div 
+        class="django-message p-3 mb-2 rounded-lg shadow-sm 
+               {% if message.tags == 'success' %} bg-green-100 text-green-700 
+               {% elif message.tags == 'error' %} bg-red-100 text-red-700 
+               {% elif message.tags == 'warning' %} bg-yellow-100 text-yellow-700 
+               {% else %} bg-blue-100 text-blue-700 {% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+
+  <!-- Page Content -->
+  <main class="mb-0">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  {% include "footer.html" %}
+</body>
+</html>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Select ONLY the message divs by giving them a custom class
+    const messages = document.querySelectorAll(".django-message");
+    messages.forEach(msg => {
+      setTimeout(() => {
+        msg.classList.add("transition", "duration-1000", "opacity-0");
+        setTimeout(() => msg.remove(), 1000);
+      }, 4000);
+    });
+  });
+</script>

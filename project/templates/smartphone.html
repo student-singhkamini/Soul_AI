@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Smartphone Addiction Questionnaire | SOUL AI{% endblock %}
+
+{% block content %}
+<section class="py-20 bg-gradient-to-br from-green-200 via-blue-900 to-green-200 text-gray-800">
+  <div class="max-w-4xl mx-auto px-6 bg-white p-8 rounded-2xl shadow-lg">
+    <h2 class="text-4xl font-bold text-center text-blue-900 mb-10">📱 Smartphone Addiction Questionnaire</h2>
+
+
+    <!-- ********************* -->
+  <!-- ### for score showing page -->
+    <div class="container mx-auto mt-10">
+  <h1 class="text-2xl font-bold mb-4 text-center">Smartphone Addiction Questionnaire</h1>
+
+  {% if last_response %}
+  <div class="bg-blue-100 p-4 rounded-lg mb-6 shadow-md">
+    <p>Your last total score: <strong>{{ last_response.total_score }}</strong></p>
+    <p>Addiction Level: <strong>{{ last_response.addiction_level }}</strong></p>
+  </div>
+  {% endif %}
+
+
+    <form method="POST" class="space-y-10">
+      {% csrf_token %}
+
+      <!-- Section 1 -->
+      <h3 class="text-2xl font-semibold text-gray-800 mb-4">Section 1: Personal Information</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <input type="text" name="name" placeholder="Name" class="w-full border rounded-lg p-3" required>
+        <input type="email" name="email" placeholder="Email" class="w-full border rounded-lg p-3" required>
+        <input type="number" name="age" placeholder="Age" class="w-full border rounded-lg p-3" required>
+        <select name="gender" class="w-full border rounded-lg p-3" required>
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <input type="text" name="college" placeholder="College Name" class="w-full border rounded-lg p-3 col-span-2">
+      </div>
+
+      <!-- Section 2 -->
+      <h3 class="text-2xl font-semibold text-gray-800 mb-4">Section 2: Smartphone Usage Patterns</h3>
+      <div class="space-y-6">
+        <div>
+          <label class="block text-gray-700 mb-2">6. How many hours do you spend on your smartphone daily?</label>
+          <select name="daily_hours" class="w-full border rounded-lg p-3">
+            <option>Less than 1 hour</option>
+            <option>1-3 hours</option>
+            <option>3-5 hours</option>
+            <option>5-7 hours</option>
+            <option>More than 7 hours</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 mb-2">7. Which of the following activities do you spend most of your time on? (Select all that apply)</label>
+          <div class="space-y-2">
+            <label><input type="checkbox" name="activities" value="Social Media"> Social Media</label><br>
+            <label><input type="checkbox" name="activities" value="Messaging"> Messaging</label><br>
+            <label><input type="checkbox" name="activities" value="Gaming"> Gaming</label><br>
+            <label><input type="checkbox" name="activities" value="Watching Videos"> Watching Videos (YouTube, Netflix etc)</label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 mb-2">8. How often do you check your smartphone during lectures or study sessions?</label>
+          <select name="study_usage" class="w-full border rounded-lg p-3">
+            <option>Never</option>
+            <option>Occasionally</option>
+            <option>Frequently</option>
+            <option>Always</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <h3 class="text-2xl font-semibold text-gray-800 mb-4">Section 3: Behavioural and Emotional Indicators</h3>
+<div class="space-y-4">
+  <label class="block text-gray-700 mb-2">9. Do you feel anxious or uncomfortable if you cannot access your smartphone?</label>
+  <select name="anxious_without_phone" class="w-full border rounded-lg p-3">
+    <option value="0">Never</option><option value="1">Rarely</option>
+    <option value="2">Sometimes</option><option value="3">Often</option><option value="4">Always</option>
+  </select>
+
+  <label class="block text-gray-700 mb-2">10. Do you feel the need to use your smartphone more and more to get the same satisfaction?</label>
+  <select name="need_more_usage" class="w-full border rounded-lg p-3">
+    <option value="0">Never</option><option value="1">Rarely</option>
+    <option value="2">Sometimes</option><option value="3">Often</option><option value="4">Always</option>
+  </select>
+
+  <label class="block text-gray-700 mb-2">11. Do you lose track of time when using your smartphone?</label>
+  <select name="lose_track_of_time" class="w-full border rounded-lg p-3">
+    <option value="0">Never</option><option value="1">Rarely</option>
+    <option value="2">Sometimes</option><option value="3">Often</option><option value="4">Always</option>
+  </select>
+
+  <label class="block text-gray-700 mb-2">12. Do you feel irritable or restless when you are not using your smartphone?</label>
+  <select name="irritable_without_phone" class="w-full border rounded-lg p-3">
+    <option value="0">Never</option><option value="1">Rarely</option>
+    <option value="2">Sometimes</option><option value="3">Often</option><option value="4">Always</option>
+  </select>
+
+  <label class="block text-gray-700 mb-2">13. Have you tried to cut down on your smartphone usage but failed?</label>
+  <select name="failed_to_cut_down" class="w-full border rounded-lg p-3">
+    <option value="0">Never</option><option value="1">Rarely</option>
+    <option value="2">Sometimes</option><option value="3">Often</option><option value="4">Always</option>
+  </select>
+</div>
+
+
+      <!-- Section 4 -->
+
+     <h3 class="text-2xl font-semibold text-gray-800 mb-4">Section 4: Impact on Daily Life</h3>
+<div class="space-y-4">
+  <label class="block text-gray-700 mb-2">14. Has your smartphone usage negatively affected your academic performance?</label>
+  <select name="affected_academics" class="w-full border rounded-lg p-3">
+    <option value="0">Not at all</option>
+    <option value="2">Moderately</option>
+    <option value="4">Significantly</option>
+  </select>
+
+  <label class="block text-gray-700 mb-2">15. Do you spend less time on physical activities or hobbies because of your smartphone usage?</label>
+  <select name="less_physical_activity" class="w-full border rounded-lg p-3">
+    <option value="0">Never</option><option value="1">Rarely</option>
+    <option value="2">Sometimes</option><option value="3">Often</option><option value="4">Always</option>
+  </select>
+
+  <label class="block text-gray-700 mb-2">16. Do you find it difficult to concentrate on tasks because of frequent smartphone distractions?</label>
+  <select name="concentration_difficulty" class="w-full border rounded-lg p-3">
+    <option value="0">Never</option><option value="1">Rarely</option>
+    <option value="2">Sometimes</option><option value="3">Often</option><option value="4">Always</option>
+  </select>
+
+  <label class="block text-gray-700 mb-2">17. Have your relationships with friends and family been affected due to excessive smartphone use?</label>
+  <select name="relationship_issues" class="w-full border rounded-lg p-3">
+    <option value="0">Not at all</option>
+    <option value="2">Moderately</option>
+    <option value="4">Significantly</option>
+  </select>
+</div>
+
+
+      <!-- Section 5 -->
+      <h3 class="text-2xl font-semibold text-gray-800 mb-4">Section 5: Self-Perception and Awareness</h3>
+<div class="space-y-4">
+  <label class="block text-gray-700 mb-2">18. Do you consider yourself addicted to your smartphone?</label>
+  <select name="consider_addicted" class="w-full border rounded-lg p-3">
+    <option value="0">Not at all</option>
+    <option value="2">Moderately</option>
+    <option value="4">Significantly</option>
+  </select>
+
+  <label class="block text-gray-700 mb-2">19. How often do you use your smartphone as a means to escape from reality or problems?</label>
+  <select name="use_to_escape" class="w-full border rounded-lg p-3">
+    <option value="0">Never</option><option value="1">Rarely</option>
+    <option value="2">Sometimes</option><option value="3">Often</option><option value="4">Always</option>
+  </select>
+</div>
+
+
+      <!-- Section 6 -->
+      <h3 class="text-2xl font-semibold text-gray-800 mb-4">Section 6: Additional Comments</h3>
+      <textarea name="comments" rows="4" class="w-full border rounded-lg p-3" placeholder="Any additional comments or experiences..."></textarea>
+
+      <!-- Submit -->
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg shadow-lg">
+        Submit Questionnaire
+      </button>
+    </form>
+   
+
+  </div>
+
+  <div class="text-center mt-2">
+    <a href="{% url 'view_results' %}" class="text-blue-600 hover:text-blue-800 text-sm">
+        View Past Results
+    </a>
+</div>
+</section>
+{% endblock %}

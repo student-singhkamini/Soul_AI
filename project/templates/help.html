@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Help & Emergency | SOUL AI{% endblock %}
+
+{% block extra_head %}
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .card {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    z-index: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: 1rem;
+    background: linear-gradient(120deg, #01692e, #055032, #ffffff, #ffffff, #07ef9a);
+    background-size: 300% 300%;
+    animation: gradientBorder 3s ease-in-out infinite alternate;
+    z-index: -2;
+  }
+
+  @keyframes gradientBorder {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 0.85rem;
+    background: white;
+    z-index: -1;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-200 via-blue-900 to-green-200 py-20">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+
+    <!-- Heading -->
+    <h2 class="text-4xl font-bold text-white mb-6">Help & Emergency</h2>
+    <p class="text-white mb-12 max-w-2xl mx-auto">
+      If you are in immediate crisis, please reach out for urgent help. Below are some emergency helplines you can call.
+    </p>
+
+    <!-- Cards -->
+    <div class="grid md:grid-cols-2 gap-8">
+      
+      <!-- India Card -->
+      <div class="card text-left">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-full">
+            <i class="fas fa-globe-asia text-black text-xl"></i>
+          </div>
+          <h3 class="ml-4 text-2xl font-semibold text-black">India</h3>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><span class="font-medium">AASRA Helpline:</span> +91-9820466726</li>
+          <li><span class="font-medium">Vandrevala Foundation:</span> 1860 2662 345</li>
+        </ul>
+      </div>
+
+      <!-- International Card -->
+      <div class="card text-left">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-full">
+            <i class="fas fa-globe text-black text-xl"></i>
+          </div>
+          <h3 class="ml-4 text-2xl font-semibold text-black">International</h3>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><span class="font-medium">Suicide Prevention Lifeline (US):</span> 988</li>
+          <li><span class="font-medium">Samaritans (UK):</span> 116 123</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

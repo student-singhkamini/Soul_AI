@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Our Vision | SOUL AI{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-br from-green-200 via-blue-900 to-green-200 py-20 px-6">
+  <div class="max-w-4xl">
+    <h2 class="text-4xl font-bold text-white mb-6 flex items-center justify-center gap-2">
+      <i class="fa-solid fa-eye"></i> Our Vision
+    </h2>
+
+    <p class="text-white text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+      Our vision is to harness the power of technology to create an emotionally intelligent world.
+      Through AI-driven insights, we aim to make mental well-being a natural part of daily life —
+      breaking stigmas, fostering empathy, and building connections that truly heal.
+    </p>
+
+    <a href="{% url 'about' %}" 
+       class="inline-block bg-white text-blue-800 font-semibold px-6 py-3 rounded-xl shadow-md hover:bg-gray-200 transition">
+      ← Back to About
+    </a>
+  </div>
+</section>
+{% endblock %}

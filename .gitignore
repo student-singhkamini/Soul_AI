@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# Django
+*.sqlite3
+db.sqlite3
+
+# VS Code
+.vscode/
+
+# OS generated
+.DS_Store
+Thumbs.db
